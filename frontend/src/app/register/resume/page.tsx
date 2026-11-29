@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { api } from '@/lib/api';
 import { getResumeRoute } from '@/lib/registration-flow';
 
 const STORAGE_KEY = 'predictus_registration_id';
 
-export default function ResumePage() {
+function ResumeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
@@ -52,5 +52,22 @@ export default function ResumePage() {
     <div style={{ textAlign: 'center', padding: '40px 24px' }}>
       <p style={{ fontSize: 14, color: '#6b7280' }}>Carregando seu cadastro...</p>
     </div>
+  );
+}
+
+function Loading() {
+  return (
+    <div style={{ textAlign: 'center', padding: '40px 24px' }}>
+      <p style={{ fontSize: 14, color: '#6b7280' }}>Carregando seu cadastro...</p>
+    </div>
+  );
+}
+
+// useSearchParams exige Suspense para o build de produção (prerender) funcionar.
+export default function ResumePage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ResumeContent />
+    </Suspense>
   );
 }

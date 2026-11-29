@@ -2,6 +2,7 @@
 
 > Sistema de cadastro multi-step com persistência incremental, recuperação de abandono e verificação MFA por email.
 
+[![CI](https://github.com/jonidefjan/predictus/actions/workflows/ci.yml/badge.svg)](https://github.com/jonidefjan/predictus/actions/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-20-green)
 ![NestJS](https://img.shields.io/badge/NestJS-10-red)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black)
@@ -360,4 +361,4 @@ Mesmo com acesso total ao banco de dados, sem o `PASSWORD_PEPPER` (armazenado ap
 
 ## Licença
 
-MIT
+[MIT](LICENSE)
