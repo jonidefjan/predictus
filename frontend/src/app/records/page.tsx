@@ -269,7 +269,6 @@ function Detail({ label, value, mono }: { label: string; value?: string; mono?: 
       <p
         style={{
           margin: '2px 0 0',
-          fontSize: 14,
           color: value && value !== '—' ? '#111827' : '#9ca3af',
           fontFamily: mono ? 'monospace' : 'inherit',
           fontSize: mono ? 12 : 14,
